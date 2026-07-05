@@ -1,0 +1,256 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Variáveis padrão de tamanho de texto para idosos */
+:root {
+    --text-base: 1.15rem;
+    /* Leitura confortável */
+    --text-lg: 1.4rem;
+    --text-xl: 1.8rem;
+    --text-2xl: 2.3rem;
+    --text-3xl: 3.1rem;
+}
+
+/* Lógica de controle do tamanho de fonte por CSS puro */
+#font-normal:checked~.app-wrapper {
+    --text-base: 1.15rem;
+    --text-lg: 1.4rem;
+    --text-xl: 1.8rem;
+    --text-2xl: 2.3rem;
+    --text-3xl: 3.1rem;
+}
+
+#font-large:checked~.app-wrapper {
+    --text-base: 1.35rem;
+    /* +20% */
+    --text-lg: 1.65rem;
+    --text-xl: 2.15rem;
+    --text-2xl: 2.75rem;
+    --text-3xl: 3.6rem;
+}
+
+#font-huge:checked~.app-wrapper {
+    --text-base: 1.6rem;
+    /* +40% */
+    --text-lg: 1.95rem;
+    --text-xl: 2.5rem;
+    --text-2xl: 3.2rem;
+    --text-3xl: 4.2rem;
+}
+
+/* Classes utilitárias com variáveis CSS responsivas */
+.dynamic-text-base {
+    font-size: var(--text-base);
+    line-height: 1.6;
+}
+
+.dynamic-text-lg {
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.dynamic-text-xl {
+    font-size: var(--text-xl);
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.dynamic-text-2xl {
+    font-size: var(--text-2xl);
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.dynamic-text-3xl {
+    font-size: var(--text-3xl);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+/* Estilo dos Botões de Rádio Ativos para Tamanho de Fonte */
+#font-normal:checked~.app-wrapper label[for="font-normal"],
+#font-large:checked~.app-wrapper label[for="font-large"],
+#font-huge:checked~.app-wrapper label[for="font-huge"] {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border-color: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Modo de Alto Contraste via CSS Puro */
+#high-contrast-toggle:checked~.app-wrapper {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .bg-contrast-light {
+    background-color: #121212 !important;
+    border: 3px solid #ffff00 !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .text-contrast-dark {
+    color: #ffffff !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .text-contrast-yellow {
+    color: #ffff00 !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .bg-contrast-yellow {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .border-contrast-yellow {
+    border-color: #ffff00 !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .card-accent {
+    border-left-color: #ffff00 !important;
+    background-color: #1a1a1a !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .quiz-option {
+    background-color: #222222 !important;
+    border-color: #ffff00 !important;
+    color: #ffffff !important;
+}
+
+/* Botão de Alto Contraste Ativo */
+#high-contrast-toggle:checked~.app-wrapper label[for="high-contrast-toggle"] {
+    background-color: #ffff00;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Interatividade dos Cards de Dicas (Marcar como Lida) */
+.card-checkbox:checked+.card-content {
+    background-color: #f0fdf4 !important;
+    border-color: #10b981 !important;
+}
+
+.card-checkbox:checked+.card-content .read-badge {
+    display: inline-flex !important;
+}
+
+.card-checkbox:checked+.card-content .tip-number {
+    background-color: #10b981 !important;
+    color: white !important;
+}
+
+#high-contrast-toggle:checked~.app-wrapper .card-checkbox:checked+.card-content {
+    background-color: #002200 !important;
+    border-color: #00ff00 !important;
+}
+
+/* Interatividade do Simulador de Golpes */
+.quiz-feedback {
+    display: none;
+}
+
+#q1-golpe:checked~.q1-feedback-golpe {
+    display: block;
+}
+
+#q1-seguro:checked~.q1-feedback-seguro {
+    display: block;
+}
+
+#q2-golpe:checked~.q2-feedback-golpe {
+    display: block;
+}
+
+#q2-seguro:checked~.q2-feedback-seguro {
+    display: block;
+}
+
+#q1-golpe:checked~label[for="q1-golpe"] {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+#q1-seguro:checked~label[for="q1-seguro"] {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+#q2-golpe:checked~label[for="q2-golpe"] {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+#q2-seguro:checked~label[for="q2-seguro"] {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+/* Alto contraste para o Quiz ativo */
+#high-contrast-toggle:checked~.app-wrapper #q1-golpe:checked~label[for="q1-golpe"] {
+    border-color: #ffff00;
+    background-color: #002200;
+}
+
+#high-contrast-toggle:checked~.app-wrapper #q1-seguro:checked~label[for="q1-seguro"] {
+    border-color: #ffff00;
+    background-color: #220000;
+}
+
+#high-contrast-toggle:checked~.app-wrapper #q2-golpe:checked~label[for="q2-golpe"] {
+    border-color: #ffff00;
+    background-color: #002200;
+}
+
+#high-contrast-toggle:checked~.app-wrapper #q2-seguro:checked~label[for="q2-seguro"] {
+    border-color: #ffff00;
+    background-color: #220000;
+}
+
+/* Lógica dos Acordeões / Tabs de Direitos */
+.tab-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.tab-trigger:checked~.tab-content {
+    max-height: 500px;
+    padding: 1.25rem;
+}
+
+.tab-trigger:checked~label .icon-arrow {
+    transform: rotate(180deg);
+}
+
+/* Modal do Botão de Ajuda de Emergência */
+.modal-help {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+#help-modal-trigger:checked~.modal-help {
+    display: flex;
+}
+
+/* Acessibilidade por Teclado */
+button:focus,
+label:focus-within,
+a:focus,
+input:focus {
+    outline: 4px solid #f59e0b !important;
+    outline-offset: 3px;
+}

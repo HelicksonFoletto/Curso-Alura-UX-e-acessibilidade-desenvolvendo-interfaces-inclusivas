@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Segurança Digital para Idosos</title>
+    <!-- Carregando Tailwind CSS para estilização moderna e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+ 
+</head>
+<body class="antialiased text-gray-900 selection:bg-amber-200">
+
+    <!-- INPUTS DE CONTROLE GLOBAL DE ACESSIBILIDADE (Ativados via CSS Puro) -->
+    <input type="radio" id="font-normal" name="font-size" checked class="sr-only" aria-label="Texto tamanho padrão">
+    <input type="radio" id="font-large" name="font-size" class="sr-only" aria-label="Texto tamanho grande">
+    <input type="radio" id="font-huge" name="font-size" class="sr-only" aria-label="Texto tamanho extra grande">
+    <input type="checkbox" id="high-contrast-toggle" class="sr-only" aria-label="Ativar Alto Contraste">
+    <input type="checkbox" id="help-modal-trigger" class="sr-only" aria-label="Abrir Janela de Ajuda Emergencial">
+
+    <!-- CONTAINER DA APLICAÇÃO -->
+    <div class="app-wrapper min-h-screen flex flex-col transition-all duration-300">
+        
+        <!-- BARRA DE ACESSIBILIDADE FIXA -->
+        <header class="bg-slate-900 text-white py-4 px-4 shadow-lg border-b-4 border-amber-400 sticky top-0 z-50 transition-colors duration-300 bg-contrast-light">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl" role="img" aria-label="Escudo de proteção">🛡️</span>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-wide text-contrast-yellow">Navegação Segura</h1>
+                        <p class="text-xs text-slate-300 text-contrast-dark">Tecnologia Simples para a Melhor Idade</p>
+                    </div>
+                </div>
+
+                <!-- Painel Acessível -->
+                <div class="flex flex-wrap items-center justify-center gap-3" role="toolbar" aria-label="Ajustes de Acessibilidade">
+                    
+                    <!-- Ajuste de Letra -->
+                    <div class="flex items-center bg-slate-800 p-1 rounded-xl border border-slate-700 bg-contrast-light">
+                        <span class="text-sm px-2 font-bold text-slate-300 text-contrast-dark" aria-hidden="true">Tamanho da Letra:</span>
+                        <div class="flex gap-1">
+                            <label for="font-normal" class="cursor-pointer px-3 py-1.5 text-sm font-black bg-slate-700 text-white rounded-lg hover:bg-slate-600 border border-transparent transition-all" tabindex="0" role="button" aria-label="Definir tamanho de letra padrão">
+                                A
+                            </label>
+                            <label for="font-large" class="cursor-pointer px-3 py-1.5 text-base font-black bg-slate-700 text-white rounded-lg hover:bg-slate-600 border border-transparent transition-all" tabindex="0" role="button" aria-label="Definir tamanho de letra grande">
+                                A+
+                            </label>
+                            <label for="font-huge" class="cursor-pointer px-3 py-1.5 text-lg font-black bg-slate-700 text-white rounded-lg hover:bg-slate-600 border border-transparent transition-all" tabindex="0" role="button" aria-label="Definir tamanho de letra extra grande">
+                                A++
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Alto Contraste -->
+                    <label for="high-contrast-toggle" class="cursor-pointer flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-2.5 px-4 rounded-xl transition-all bg-contrast-light text-contrast-dark" tabindex="0" role="button" aria-label="Alternar cores de alto contraste">
+                        <span class="text-lg">🌗</span> Alto Contraste
+                    </label>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- SEÇÃO 1: BANNER INICIAL EM DESTAQUE (Inspirado na imagem de referência) -->
+        <section class="bg-[#003366] text-white py-14 px-4 text-center border-b-8 border-amber-400 bg-contrast-light transition-colors duration-300 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-blue-900/40 to-transparent opacity-50"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                
+                <!-- Título Adaptado -->
+                <h2 class="dynamic-text-3xl font-extrabold mb-4 tracking-tight text-contrast-yellow">
+                    Guia de Segurança Digital
+                </h2>
+                
+                <!-- Subtítulo -->
+                <p class="dynamic-text-lg font-medium text-blue-100 mb-8 max-w-2xl mx-auto text-contrast-dark">
+                    Proteja-se e navegue com tranquilidade. Aprenda a reconhecer perigos na internet de forma fácil e rápida.
+                </p>
+
+                <!-- Botão Vermelho de Emergência ("PRECISO DE AJUDA AGORA") -->
+                <div class="relative inline-block my-2">
+                    <label for="help-modal-trigger" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 active:scale-95 text-white dynamic-text-lg font-extrabold py-5 px-10 rounded-full shadow-2xl border-4 border-white cursor-pointer hover:shadow-red-500/50 transition-all uppercase tracking-wider animate-pulse duration-1000 bg-contrast-yellow" tabindex="0" role="button">
+                        🚨 PRECISO DE AJUDA AGORA
+                    </label>
+                </div>
+
+                <div class="mt-4 text-sm text-blue-200 text-contrast-dark">
+                    Você acha que foi enganado ou caiu em um golpe? Clique acima para ver o que fazer imediatamente.
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTEÚDO PRINCIPAL DO GUIA -->
+        <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-12 space-y-16">
+            
+            <!-- SEÇÃO 2: DICAS IMPORTANTES DE SEGURANÇA -->
+            <section id="dicas">
+                <div class="mb-8 text-center md:text-left">
+                    <h3 class="dynamic-text-2xl font-extrabold text-[#003366] mb-2 tracking-tight text-contrast-yellow">
+                        Dicas Importantes para Se Proteger
+                    </h3>
+                    <div class="h-1.5 w-32 bg-amber-400 mx-auto md:mx-0 rounded border-contrast-yellow"></div>
+                    <p class="dynamic-text-base text-gray-600 mt-4 text-contrast-dark">
+                        Siga estes três passos simples no seu dia a dia. Ao terminar de ler cada dica, marque-a como concluída!
+                    </p>
+                </div>
+
+                <!-- CARDS DE DICAS (Inspirados na imagem_6f96ae.jpg) -->
+                <div class="space-y-6">
+
+                    <!-- Dica 1 -->
+                    <div class="relative">
+                        <input type="checkbox" id="tip-1-checked" class="card-checkbox sr-only">
+                        <div class="card-content bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 border-l-8 border-l-[#003366] p-6 md:p-8 transition-all duration-300 card-accent flex flex-col md:flex-row gap-6 items-start relative overflow-hidden">
+                            
+                            <!-- Número -->
+                            <div class="tip-number flex-shrink-0 w-16 h-16 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-black text-2xl border border-blue-100 transition-colors">
+                                1
+                            </div>
+
+                            <!-- Conteúdo -->
+                            <div class="flex-grow">
+                                <div class="flex flex-wrap items-center gap-3 mb-2">
+                                    <h4 class="dynamic-text-xl text-[#003366] font-bold text-contrast-yellow">Use senhas longas</h4>
+                                    <span class="read-badge hidden items-center gap-1 bg-green-100 text-green-800 text-sm font-extrabold px-3 py-1 rounded-full border border-green-300 bg-contrast-yellow">
+                                        ✓ Lida
+                                    </span>
+                                </div>
+                                <p class="dynamic-text-base text-gray-700 text-contrast-dark mb-4 leading-relaxed">
+                                    Prefira frases que você gosta em vez de apenas datas de aniversário ou sequências simples (como 1234). Use letras maiúsculas, números e símbolos se possível.
+                                </p>
+                                <div class="bg-blue-50/50 p-4 rounded-xl border border-dashed border-blue-200 dynamic-text-base text-gray-600 font-mono text-contrast-dark bg-contrast-light">
+                                    <strong class="text-[#003366] text-contrast-yellow">Exemplo recomendado:</strong> "EuAmoMinhaFamilia2024!"
+                                </div>
+                            </div>
+
+                            <!-- Controle CSS -->
+                            <div class="self-stretch flex items-end justify-end mt-4 md:mt-0">
+                                <label for="tip-1-checked" class="cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold py-2.5 px-5 rounded-xl text-sm flex items-center gap-2 transition-all bg-contrast-light text-contrast-dark" tabindex="0">
+                                    <span class="text-base">⬜</span> Concluir Leitura
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dica 2 -->
+                    <div class="relative">
+                        <input type="checkbox" id="tip-2-checked" class="card-checkbox sr-only">
+                        <div class="card-content bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 border-l-8 border-l-[#003366] p-6 md:p-8 transition-all duration-300 card-accent flex flex-col md:flex-row gap-6 items-start relative overflow-hidden">
+                            
+                            <!-- Número -->
+                            <div class="tip-number flex-shrink-0 w-16 h-16 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-black text-2xl border border-blue-100 transition-colors">
+                                2
+                            </div>
+
+                            <!-- Conteúdo -->
+                            <div class="flex-grow">
+                                <div class="flex flex-wrap items-center gap-3 mb-2">
+                                    <h4 class="dynamic-text-xl text-[#003366] font-bold text-contrast-yellow">Desconfie de urgência</h4>
+                                    <span class="read-badge hidden items-center gap-1 bg-green-100 text-green-800 text-sm font-extrabold px-3 py-1 rounded-full border border-green-300 bg-contrast-yellow">
+                                        ✓ Lida
+                                    </span>
+                                </div>
+                                <p class="dynamic-text-base text-gray-700 text-contrast-dark mb-4 leading-relaxed">
+                                    Se alguém pedir dinheiro rápido dizendo que é emergência ou que sua conta será bloqueada hoje, pare tudo. Desligue a ligação, não responda e ligue diretamente para o número oficial do seu familiar ou do banco.
+                                </p>
+                                <div class="bg-red-50 p-4 rounded-xl border border-dashed border-red-200 dynamic-text-base text-red-800 text-contrast-dark bg-contrast-light">
+                                    ⚠️ <strong class="text-red-900 text-contrast-yellow">Regra de Ouro:</strong> Os golpistas usam a pressa para que você não tenha tempo de pensar!
+                                </div>
+                            </div>
+
+                            <!-- Controle CSS -->
+                            <div class="self-stretch flex items-end justify-end mt-4 md:mt-0">
+                                <label for="tip-2-checked" class="cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold py-2.5 px-5 rounded-xl text-sm flex items-center gap-2 transition-all bg-contrast-light text-contrast-dark" tabindex="0">
+                                    <span class="text-base">⬜</span> Concluir Leitura
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dica 3 -->
+                    <div class="relative">
+                        <input type="checkbox" id="tip-3-checked" class="card-checkbox sr-only">
+                        <div class="card-content bg-white rounded-2xl shadow-sm hover:shadow-md border-2 border-slate-200 border-l-8 border-l-[#003366] p-6 md:p-8 transition-all duration-300 card-accent flex flex-col md:flex-row gap-6 items-start relative overflow-hidden">
+                            
+                            <!-- Número -->
+                            <div class="tip-number flex-shrink-0 w-16 h-16 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-black text-2xl border border-blue-100 transition-colors">
+                                3
+                            </div>
+
+                            <!-- Conteúdo -->
+                            <div class="flex-grow">
+                                <div class="flex flex-wrap items-center gap-3 mb-2">
+                                    <h4 class="dynamic-text-xl text-[#003366] font-bold text-contrast-yellow">Não clique em tudo</h4>
+                                    <span class="read-badge hidden items-center gap-1 bg-green-100 text-green-800 text-sm font-extrabold px-3 py-1 rounded-full border border-green-300 bg-contrast-yellow">
+                                        ✓ Lida
+                                    </span>
+                                </div>
+                                <p class="dynamic-text-base text-gray-700 text-contrast-dark leading-relaxed">
+                                    Mensagens de texto, e-mails ou mensagens de WhatsApp oferecendo prêmios surpresa, PIX de graça ou links para atualizar cadastros são quase sempre armadilhas criadas para roubar seus dados pessoais.
+                                </p>
+                            </div>
+
+                            <!-- Controle CSS -->
+                            <div class="self-stretch flex items-end justify-end mt-4 md:mt-0">
+                                <label for="tip-3-checked" class="cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold py-2.5 px-5 rounded-xl text-sm flex items-center gap-2 transition-all bg-contrast-light text-contrast-dark" tabindex="0">
+                                    <span class="text-base">⬜</span> Concluir Leitura
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SEÇÃO 3: SEUS DIREITOS NA INTERNET (NOVA SEÇÃO) -->
+            <section id="direitos" class="bg-blue-50 rounded-3xl p-6 md:p-10 border-2 border-blue-100 bg-contrast-light transition-colors duration-300">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-4xl" role="img" aria-label="Balança de justiça">⚖️</span>
+                    <h3 class="dynamic-text-2xl font-extrabold text-[#003366] mt-2 mb-2 text-contrast-yellow">
+                        Seus Direitos Garantidos por Lei
+                    </h3>
+                    <p class="dynamic-text-base text-gray-600 text-contrast-dark">
+                        O ambiente digital não é terra sem leis. No Brasil, existem garantias específicas que protegem sua segurança, dados e dignidade. Clique para expandir:
+                    </p>
+                </div>
+
+                <!-- Acordeões Interativos via CSS Puro -->
+                <div class="space-y-4">
+                    
+                    <!-- Direito 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-contrast-light">
+                        <input type="checkbox" id="right-1" class="tab-trigger sr-only">
+                        <label for="right-1" class="flex justify-between items-center p-6 cursor-pointer font-bold select-none text-[#003366] text-contrast-yellow" tabindex="0">
+                            <span class="dynamic-text-lg flex items-center gap-3">
+                                <span>🔒</span> Proteção de Dados (LGPD)
+                            </span>
+                            <span class="icon-arrow text-2xl transition-transform duration-300">▼</span>
+                        </label>
+                        <div class="tab-content border-t border-slate-100 bg-slate-50/50 bg-contrast-light">
+                            <p class="dynamic-text-base text-gray-700 text-contrast-dark leading-relaxed">
+                                A Lei Geral de Proteção de Dados garante que nenhuma empresa pode recolher suas informações (como CPF, telefone ou fotos) sem sua autorização expressa. Além disso, você tem o direito de exigir que seus dados sejam apagados de cadastros antigos de lojas ou aplicativos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Direito 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-contrast-light">
+                        <input type="checkbox" id="right-2" class="tab-trigger sr-only">
+                        <label for="right-2" class="flex justify-between items-center p-6 cursor-pointer font-bold select-none text-[#003366] text-contrast-yellow" tabindex="0">
+                            <span class="dynamic-text-lg flex items-center gap-3">
+                                <span>👴</span> Prioridade de Atendimento no Estatuto
+                            </span>
+                            <span class="icon-arrow text-2xl transition-transform duration-300">▼</span>
+                        </label>
+                        <div class="tab-content border-t border-slate-100 bg-slate-50/50 bg-contrast-light">
+                            <p class="dynamic-text-base text-gray-700 text-contrast-dark leading-relaxed">
+                                O Estatuto da Pessoa Idosa assegura que canais de suporte ao cliente de bancos e serviços digitais devem oferecer atendimento simplificado, claro e prioritário. Se você encontrar dificuldades ao utilizar um aplicativo bancário, eles têm a obrigação de disponibilizar suporte humano compreensível e acessível.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Direito 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-contrast-light">
+                        <input type="checkbox" id="right-3" class="tab-trigger sr-only">
+                        <label for="right-3" class="flex justify-between items-center p-6 cursor-pointer font-bold select-none text-[#003366] text-contrast-yellow" tabindex="0">
+                            <span class="dynamic-text-lg flex items-center gap-3">
+                                <span>💸</span> Estorno de Fraudes Bancárias
+                            </span>
+                            <span class="icon-arrow text-2xl transition-transform duration-300">▼</span>
+                        </label>
+                        <div class="tab-content border-t border-slate-100 bg-slate-50/50 bg-contrast-light">
+                            <p class="dynamic-text-base text-gray-700 text-contrast-dark leading-relaxed">
+                                O Código de Defesa do Consumidor protege você contra fraudes digitais em transações bancárias. Caso golpistas consigam limpar sua conta através de falhas de segurança do próprio sistema do banco, a instituição financeira é responsável por ressarcir e estornar esses valores perdidos.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SEÇÃO 4: COMO IDENTIFICAR GOLPES NO DIA A DIA (NOVA SEÇÃO) -->
+            <section id="identificar" class="space-y-8">
+                <div class="text-center md:text-left">
+                    <h3 class="dynamic-text-2xl font-extrabold text-[#003366] mb-2 tracking-tight text-contrast-yellow">
+                        Como Identificar Possíveis Golpes no Dia a Dia
+                    </h3>
+                    <div class="h-1.5 w-32 bg-amber-400 mx-auto md:mx-0 rounded border-contrast-yellow"></div>
+                    <p class="dynamic-text-base text-gray-600 mt-4 text-contrast-dark">
+                        Golpistas costumam seguir padrões de comportamento. Se você observar algum destes três "Sinais de Alerta", desconfie na hora!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Golpe 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between bg-contrast-light">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-3xl" role="img" aria-label="Smartphone">📱</span>
+                                <h4 class="dynamic-text-lg font-bold text-slate-800 text-contrast-yellow">WhatsApp com Foto de Familiar</h4>
+                            </div>
+                            <p class="dynamic-text-base text-gray-600 mb-6 text-contrast-dark">
+                                Um número novo entra em contato usando a foto do seu filho ou neto e diz que "mudou de celular" e precisa de dinheiro rápido.
+                            </p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-red-900 bg-contrast-light text-contrast-dark">
+                            <strong>🚫 Sinal de Alerta:</strong> A pessoa se recusa a atender uma ligação de voz normal ou chamada de vídeo.
+                        </div>
+                    </div>
+
+                    <!-- Golpe 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between bg-contrast-light">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-3xl" role="img" aria-label="Telefone antigo">📞</span>
+                                <h4 class="dynamic-text-lg font-bold text-slate-800 text-contrast-yellow">Falsa Central Telefônica</h4>
+                            </div>
+                            <p class="dynamic-text-base text-gray-600 mb-6 text-contrast-dark">
+                                Alguém liga fingindo ser do seu banco, informando sobre uma suposta compra de valor alto no seu cartão de crédito que você precisa cancelar.
+                            </p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-red-900 bg-contrast-light text-contrast-dark">
+                            <strong>🚫 Sinal de Alerta:</strong> Pedem para você digitar sua senha ou fazer um PIX para uma "conta de teste/segurança".
+                        </div>
+                    </div>
+
+                    <!-- Golpe 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between bg-contrast-light">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-3xl" role="img" aria-label="Bilhete de loteria">🎫</span>
+                                <h4 class="dynamic-text-lg font-bold text-slate-800 text-contrast-yellow">Sorteio ou Herança por SMS</h4>
+                            </div>
+                            <p class="dynamic-text-base text-gray-600 mb-6 text-contrast-dark">
+                                Mensagens de celular dizendo que você ganhou prêmios ou tem dinheiro esquecido de processos públicos para resgatar.
+                            </p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-red-900 bg-contrast-light text-contrast-dark">
+                            <strong>🚫 Sinal de Alerta:</strong> Exigem o pagamento de uma "taxa de cartório ou imposto" antecipado para liberar o prêmio.
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- JOGO INTERATIVO: É GOLPE OU SEGURO? -->
+            <section class="bg-[#003366]/5 rounded-3xl p-6 md:p-10 border-2 border-[#003366]/10 bg-contrast-light transition-colors duration-300">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-4xl" role="img" aria-label="Videogame">🎮</span>
+                    <h3 class="dynamic-text-2xl font-extrabold text-[#003366] mt-2 mb-2 text-contrast-yellow">
+                        Jogo de Treino: É Golpe ou Seguro?
+                    </h3>
+                    <p class="dynamic-text-base text-gray-600 text-contrast-dark">
+                        Teste seus conhecimentos! Avalie cada uma das situações abaixo e selecione a resposta correta.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Cenário 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col bg-contrast-light">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-sm font-extrabold px-3 py-1 rounded-full mb-3 self-start bg-contrast-yellow">
+                            Caso Prático 1
+                        </span>
+                        <h4 class="dynamic-text-lg font-bold text-slate-800 mb-4 text-contrast-dark">
+                            O gerente do seu banco te liga perguntando se você realizou uma compra alta e, para cancelar, pede que você confirme a senha da sua conta bancária.
+                        </h4>
+                        
+                        <!-- Inputs invisíveis para gerenciar o Quiz por CSS -->
+                        <input type="radio" id="q1-seguro" name="q1" class="sr-only">
+                        <input type="radio" id="q1-golpe" name="q1" class="sr-only">
+
+                        <label for="q1-seguro" class="quiz-option cursor-pointer block p-4 border-2 border-slate-200 rounded-xl mb-3 font-semibold hover:bg-slate-50 transition-colors text-contrast-dark">
+                            🟢 Confirmar minha senha de forma calma para evitar o prejuízo.
+                        </label>
+                        <label for="q1-golpe" class="quiz-option cursor-pointer block p-4 border-2 border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-colors text-contrast-dark">
+                            🔴 Desconfiar e desligar. Bancos de verdade nunca pedem senha em chamadas telefônicas.
+                        </label>
+
+                        <!-- Feedback dinâmico CSS -->
+                        <div class="q1-feedback-seguro quiz-feedback mt-4 p-4 rounded-xl bg-red-100 border border-red-300 text-red-950 font-medium dynamic-text-base bg-contrast-light text-contrast-dark">
+                            ❌ <strong class="text-red-700 text-contrast-yellow">Muito Perigoso!</strong> Golpistas simulam ligações de banco muito reais. Lembre-se: senhas nunca devem ser ditas ou digitadas ao telefone sob nenhuma justificativa.
+                        </div>
+                        <div class="q1-feedback-golpe quiz-feedback mt-4 p-4 rounded-xl bg-green-100 border border-green-300 text-green-950 font-medium dynamic-text-base bg-contrast-light text-contrast-dark">
+                            🎉 <strong class="text-green-700 text-contrast-yellow">Parabéns! Resposta Perfeita!</strong> O banco de verdade já tem seus dados internos e jamais ligará exigindo sua senha confidencial ou chaves de segurança.
+                        </div>
+                    </div>
+
+                    <!-- Cenário 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col bg-contrast-light">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-sm font-extrabold px-3 py-1 rounded-full mb-3 self-start bg-contrast-yellow">
+                            Caso Prático 2
+                        </span>
+                        <h4 class="dynamic-text-lg font-bold text-slate-800 mb-4 text-contrast-dark">
+                            Seu neto manda uma mensagem de texto dizendo que mudou de número de forma emergencial e pede para você fazer uma transferência bancária urgente.
+                        </h4>
+
+                        <!-- Inputs do Quiz 2 -->
+                        <input type="radio" id="q2-golpe" name="q2" class="sr-only">
+                        <input type="radio" id="q2-seguro" name="q2" class="sr-only">
+
+                        <label for="q2-golpe" class="quiz-option cursor-pointer block p-4 border-2 border-slate-200 rounded-xl mb-3 font-semibold hover:bg-slate-50 transition-colors text-contrast-dark">
+                            🟢 Ligar para o número de celular antigo do seu neto para conferir se isso é real.
+                        </label>
+                        <label for="q2-seguro" class="quiz-option cursor-pointer block p-4 border-2 border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-colors text-contrast-dark">
+                            🔴 Enviar o PIX imediatamente para ajudar o familiar que está aflito.
+                        </label>
+
+                        <!-- Feedback do Quiz 2 -->
+                        <div class="q2-feedback-golpe quiz-feedback mt-4 p-4 rounded-xl bg-green-100 border border-green-300 text-green-950 font-medium dynamic-text-base bg-contrast-light text-contrast-dark">
+                            🎉 <strong class="text-green-700 text-contrast-yellow">Você Acertou! Excelente escolha!</strong> Confirmar com outra ligação (de preferência vídeo ou voz) desmascara o golpista no mesmo instante.
+                        </div>
+                        <div class="q2-feedback-seguro quiz-feedback mt-4 p-4 rounded-xl bg-red-100 border border-red-300 text-red-950 font-medium dynamic-text-base bg-contrast-light text-contrast-dark">
+                            ❌ <strong class="text-red-700 text-contrast-yellow">Atenção!</strong> Este é um golpe comum. O fraudador rouba fotos das redes sociais para se passar por pessoas próximas. Sempre faça perguntas pessoais que apenas o familiar real saberia responder.
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- COMPARAÇÃO COM DESIGN ORIGINAL -->
+            <section class="border-t border-slate-200 pt-12 text-contrast-yellow">
+                <details class="group bg-slate-100 rounded-3xl p-6 border border-slate-200 bg-contrast-light cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold dynamic-text-lg select-none text-slate-800 text-contrast-dark">
+                        <span>📷 Visualizar Protótipo de Referência (image_6f96ae.jpg)</span>
+                        <span class="text-amber-500 transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <div class="mt-6 space-y-6 cursor-default">
+                        <p class="dynamic-text-base text-gray-700 text-contrast-dark">
+                            Abaixo está o design original que serviu de fundação para esta versão acessível, interativa e cheia de novos conteúdos:
+                        </p>
+                        <div class="flex justify-center">
+                            <img src="image_6f96ae.jpg" alt="Design de Referência Original (image_6f96ae.jpg)" class="max-w-full rounded-2xl shadow-lg border-4 border-amber-400">
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+        </main>
+
+        <!-- RODAPÉ AMIGÁVEL -->
+        <footer class="bg-slate-950 text-slate-200 py-12 px-4 text-center border-t-8 border-amber-400 bg-contrast-light transition-colors duration-300">
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="flex justify-center items-center gap-2">
+                    <span class="text-2xl" role="img" aria-label="Idoso navegando no computador">👴👵💻</span>
+                    <span class="font-extrabold text-white text-contrast-yellow tracking-wider">Acessibilidade Digital</span>
+                </div>
+                <p class="text-sm max-w-lg mx-auto text-slate-400 text-contrast-dark">
+                    Feito de forma simplificada e muito amigável para incentivar a navegação autônoma e protegida de todos. Compartilhe esse guia com quem você ama!
+                </p>
+                <div class="text-xs text-slate-500 text-contrast-dark mt-6">
+                    © 2026 - Guia de Proteção Digital Acessível. Desenvolvido de acordo com as normas de leitura facilitada.
+                </div>
+            </div>
+        </footer>
+
+        <!-- MODAL DE EMERGÊNCIA (ABERTO COM O BOTÃO "PRECISO DE AJUDA AGORA") -->
+        <div class="modal-help transition-all duration-300" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+            <div class="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border-4 border-red-500 relative bg-contrast-light text-contrast-dark">
+                
+                <!-- Botão de Fechar Superior -->
+                <label for="help-modal-trigger" class="absolute top-4 right-4 cursor-pointer text-slate-400 hover:text-slate-600 font-extrabold text-3xl p-2 bg-contrast-light text-contrast-dark" tabindex="0" aria-label="Fechar janela de ajuda">
+                    ✕
+                </label>
+
+                <div class="text-center mb-6">
+                    <span class="text-5xl animate-bounce inline-block" role="img" aria-label="Luz de polícia vermelha">🚨</span>
+                    <h3 id="modal-title" class="dynamic-text-2xl font-extrabold text-red-600 mt-2 text-contrast-yellow">
+                        Contatos Rápidos de Socorro
+                    </h3>
+                    <p class="dynamic-text-base text-gray-600 text-contrast-dark mt-1">
+                        Selecione um botão abaixo para ligar gratuitamente de forma fácil no celular ou telefone fixo.
+                    </p>
+                </div>
+
+                <!-- Telefones de Emergência com botões extra-grandes -->
+                <div class="space-y-4 mb-6">
+                    
+                    <!-- Ligar 190 -->
+                    <a href="tel:190" class="flex items-center justify-between bg-red-50 hover:bg-red-100 border-2 border-red-200 p-4 rounded-2xl transition-all bg-contrast-light" aria-label="Ligar para a polícia militar no número 190">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🚓</span>
+                            <div class="text-left">
+                                <h4 class="font-extrabold text-slate-900 text-contrast-yellow text-lg">Polícia Militar (190)</h4>
+                                <p class="text-xs text-slate-500 text-contrast-dark">Para casos de urgência ou perigo iminente.</p>
+                            </div>
+                        </div>
+                        <span class="bg-red-600 text-white font-black py-2.5 px-5 rounded-xl text-sm bg-contrast-yellow text-contrast-dark">CHAMAR</span>
+                    </a>
+
+                    <!-- Disque 100 -->
+                    <a href="tel:100" class="flex items-center justify-between bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-4 rounded-2xl transition-all bg-contrast-light" aria-label="Ligar para o disque direitos humanos no número 100">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">📞</span>
+                            <div class="text-left">
+                                <h4 class="font-extrabold text-slate-900 text-contrast-yellow text-lg">Apoio Social (Disque 100)</h4>
+                                <p class="text-xs text-slate-500 text-contrast-dark">Denúncias de abusos financeiros contra idosos.</p>
+                            </div>
+                        </div>
+                        <span class="bg-blue-600 text-white font-black py-2.5 px-5 rounded-xl text-sm bg-contrast-yellow text-contrast-dark">CHAMAR</span>
+                    </a>
+
+                    <!-- Dicas Rápidas -->
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left bg-contrast-light">
+                        <h4 class="font-extrabold text-slate-900 text-contrast-yellow mb-2">💳 Golpe do Cartão ou Transferência Realizada?</h4>
+                        <ol class="list-decimal list-inside text-sm text-slate-700 text-contrast-dark space-y-1">
+                            <li>Ligue para o número oficial que fica atrás do seu cartão plástico.</li>
+                            <li>Peça imediatamente o <strong>"Bloqueio da Conta"</strong> e conteste as compras feitas.</li>
+                            <li>Chame alguém da família ou vizinho de confiança para te ajudar com os contatos.</li>
+                        </ol>
+                    </div>
+
+                </div>
+
+                <!-- Botão de Sair -->
+                <label for="help-modal-trigger" class="cursor-pointer block text-center w-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-4 px-6 rounded-2xl transition-all bg-contrast-yellow text-contrast-dark" tabindex="0">
+                    Voltar para o Guia
+                </label>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
